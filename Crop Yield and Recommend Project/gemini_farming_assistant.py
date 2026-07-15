@@ -1,10 +1,10 @@
 import requests
 
 # ========== API Key ==========
-API_KEY = "AQ.Ab8RN6LFKXJIs8O9Fdl30Y9vhqAacraDExbS61UwfI_6URML8A"  
+API_KEY = ""  
 
 def ask_gemini(question):
-    # ✅ Gemini 2.0 Flash ব্যবহার করুন
+    # Gemini 2.0 Flash 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={API_KEY}"
     headers = {"Content-Type": "application/json"}
     prompt = f"Give a SHORT and CONCISE answer (2-3 sentences) to this farming question: {question}"
