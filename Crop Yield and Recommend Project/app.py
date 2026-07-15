@@ -254,143 +254,6 @@ st.markdown("""
         box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3) !important;
     }
     
-    .stChatMessage [data-testid="stChatMessageAvatar"],
-    .stChatMessage .st-emotion-cache-1avcm0n,
-    .stChatMessage .st-emotion-cache-1o51dqz,
-    .stChatMessage .st-emotion-cache-1g3s8nt {
-        display: none !important;
-        width: 0 !important;
-        height: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        min-width: 0 !important;
-        min-height: 0 !important;
-        flex: 0 !important;
-        flex-shrink: 0 !important;
-    }
-    
-    .stChatMessage {
-        border-radius: 18px !important;
-        padding: 12px 18px !important;
-        margin-bottom: 10px !important;
-        border: 1px solid rgba(0,0,0,0.06) !important;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
-        max-width: 70% !important;
-        display: flex !important;
-        align-items: center !important;
-    }
-    
-    .stChatMessage p {
-        margin: 0 !important;
-        font-size: 15px !important;
-        line-height: 1.5 !important;
-    }
-    
-    .stChatMessage[data-testid="user"] {
-        background: #dcf8c6 !important;
-        border: 1px solid #b7e1a0 !important;
-        margin-left: auto !important;
-        margin-right: 0 !important;
-        border-bottom-right-radius: 4px !important;
-        justify-content: flex-end !important;
-        float: right !important;
-        clear: both !important;
-    }
-    
-    .stChatMessage[data-testid="user"] p {
-        color: #1a5c32 !important;
-        text-align: right !important;
-    }
-    
-    .stChatMessage[data-testid="assistant"] {
-        background: #ffffff !important;
-        border: 1px solid #e0e0e0 !important;
-        margin-left: 0 !important;
-        margin-right: auto !important;
-        border-bottom-left-radius: 4px !important;
-        justify-content: flex-start !important;
-        float: left !important;
-        clear: both !important;
-    }
-    
-    .stChatMessage[data-testid="assistant"] p {
-        color: #333333 !important;
-        text-align: left !important;
-    }
-    
-    .stChatMessage[data-testid="assistant"]:hover {
-        border-color: #bbdefb !important;
-    }
-    
-    .stChatMessageContainer {
-        overflow: auto !important;
-    }
-    
-    .typing-indicator {
-        display: flex !important;
-        align-items: center !important;
-        gap: 6px;
-        padding: 8px 0;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        float: left !important;
-        clear: both !important;
-    }
-    
-    .typing-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #4CAF50;
-        display: inline-block;
-        animation: typingBounce 1.4s infinite ease-in-out;
-    }
-    
-    .typing-dot:nth-child(1) { animation-delay: 0s; }
-    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-    
-    @keyframes typingBounce {
-        0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
-        30% { transform: translateY(-6px); opacity: 1; }
-    }
-    
-    .typing-text {
-        color: #999;
-        font-size: 13px;
-        font-weight: 400;
-        margin-left: 6px;
-    }
-    
-    .stChatInput > div {
-        background: #ffffff !important;
-        border-radius: 14px !important;
-        border: 2px solid #e8e8e8 !important;
-        padding: 4px 8px 4px 16px !important;
-        transition: all 0.3s ease !important;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
-    }
-    
-    .stChatInput > div:focus-within {
-        border-color: #4CAF50 !important;
-        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.10) !important;
-    }
-    
-    .stChatInput input {
-        padding: 10px 14px !important;
-        font-size: 14px !important;
-        border: none !important;
-        outline: none !important;
-        background: transparent !important;
-        color: #333 !important;
-    }
-    
-    .stChatInput input::placeholder {
-        color: #aaa !important;
-        font-weight: 400 !important;
-    }
-    
     .chat-header {
         text-align: center;
         padding: 10px 0 15px 0;
@@ -478,13 +341,9 @@ st.markdown("""
         font-size: 11px;
         border-top: 1px solid rgba(0,0,0,0.04);
         margin-top: 10px;
-        clear: both;
     }
     
     @media (max-width: 768px) {
-        .stChatMessage {
-            max-width: 85% !important;
-        }
         .main-title {
             font-size: 28px !important;
         }
@@ -608,6 +467,9 @@ def get_fallback_answer(question):
         'wheat': "Wheat is cultivated in Bangladesh during winter (November-March). Plant in well-drained soil and ensure adequate moisture. Wheat requires less water than rice and is suitable for crop rotation.",
         'best crop': "Bangladesh has many crops! Boro rice is the most important winter crop. Other major crops include Aman rice, Aus rice, jute, wheat, and various vegetables. The best crop depends on season, soil type, and water availability.",
         'crop': "Bangladesh's main crops include Boro rice (winter), Aman rice (monsoon), Aus rice (summer), jute, wheat, and vegetables. Each crop has specific growing seasons and requirements.",
+        'rice blast': "Rice blast is a fungal disease causing diamond-shaped lesions on leaves and neck rot. Control through resistant varieties, balanced fertilizer, and fungicide application when necessary. Keep fields well-drained to reduce infection.",
+        'bye': "Goodbye! Feel free to come back if you have any more questions about farming in Bangladesh. Happy farming! 😊",
+        'goodbye': "Goodbye! Feel free to come back if you have any more questions about farming in Bangladesh. Happy farming! 😊",
     }
     
     for key, answer in fallbacks.items():
@@ -716,17 +578,17 @@ if option == "Predict Yield":
     
     with col1:
         st.markdown("**Maximum Temperature**")
-        max_temp = st.slider("", 25.0, 45.0, 35.0, 0.5, key="max_temp", label_visibility="collapsed")
+        max_temp = st.slider("Max Temperature", 25.0, 45.0, 35.0, 0.5, key="max_temp", label_visibility="collapsed")
         st.caption("°C")
     
     with col2:
         st.markdown("**Rainfall**")
-        rainfall = st.slider("", 50.0, 500.0, 200.0, 5.0, key="rainfall", label_visibility="collapsed")
+        rainfall = st.slider("Rainfall", 50.0, 500.0, 200.0, 5.0, key="rainfall", label_visibility="collapsed")
         st.caption("mm")
     
     with col3:
         st.markdown("**Humidity**")
-        humidity = st.slider("", 40.0, 90.0, 70.0, 1.0, key="humidity", label_visibility="collapsed")
+        humidity = st.slider("Humidity", 40.0, 90.0, 70.0, 1.0, key="humidity", label_visibility="collapsed")
         st.caption("%")
     
     st.markdown('<hr class="custom-divider" style="margin: 10px 0;">', unsafe_allow_html=True)
@@ -735,16 +597,16 @@ if option == "Predict Yield":
     
     with col1:
         st.markdown("**Root Zone Soil Wetness**")
-        soil_wetness = st.slider("", 0.1, 1.0, 0.5, 0.05, key="soil_wetness", label_visibility="collapsed")
+        soil_wetness = st.slider("Soil Wetness", 0.1, 1.0, 0.5, 0.05, key="soil_wetness", label_visibility="collapsed")
     
     with col2:
         st.markdown("**Earth Skin Temperature**")
-        earth_temp = st.slider("", 20.0, 40.0, 28.0, 0.5, key="earth_temp", label_visibility="collapsed")
+        earth_temp = st.slider("Earth Skin Temp", 20.0, 40.0, 28.0, 0.5, key="earth_temp", label_visibility="collapsed")
         st.caption("°C")
     
     with col3:
         st.markdown("**Maximum Wind Speed**")
-        wind_speed = st.slider("", 0.5, 10.0, 3.0, 0.5, key="wind_speed", label_visibility="collapsed")
+        wind_speed = st.slider("Wind Speed", 0.5, 10.0, 3.0, 0.5, key="wind_speed", label_visibility="collapsed")
         st.caption("m/s")
     
     st.markdown('<hr class="custom-divider">', unsafe_allow_html=True)
@@ -976,34 +838,32 @@ elif option == "AI Assistant":
             {"role": "assistant", "content": "Hey! 😊 How can I help you today?"}
         ]
     
-    chat_container = st.container()
-    with chat_container:
-        for message in st.session_state.messages:
-            with st.chat_message(message["role"], avatar=None):
-                st.markdown(message["content"])
+    for message in st.session_state.messages:
+        if message["role"] == "user":
+            st.markdown(f"""
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+                <div style="background: #dcf8c6; border-radius: 18px 18px 4px 18px; padding: 12px 18px; max-width: 70%; border: 1px solid #b7e1a0;">
+                    <p style="margin: 0; color: #1a5c32; font-size: 15px;">{message["content"]}</p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+        else:
+            st.markdown(f"""
+            <div style="display: flex; justify-content: flex-start; margin-bottom: 10px;">
+                <div style="background: #ffffff; border-radius: 18px 18px 18px 4px; padding: 12px 18px; max-width: 70%; border: 1px solid #e0e0e0;">
+                    <p style="margin: 0; color: #333333; font-size: 15px;">{message["content"]}</p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
     
     if prompt := st.chat_input("Ask your farming question..."):
         st.session_state.messages.append({"role": "user", "content": prompt})
-        with st.chat_message("user", avatar=None):
-            st.markdown(prompt)
         
-        with st.chat_message("assistant", avatar=None):
-            typing_placeholder = st.empty()
-            with typing_placeholder:
-                st.markdown("""
-                <div class="typing-indicator">
-                    <span class="typing-dot"></span>
-                    <span class="typing-dot"></span>
-                    <span class="typing-dot"></span>
-                    <span class="typing-text">Thinking...</span>
-                </div>
-                """, unsafe_allow_html=True)
-            
+        with st.spinner("Thinking..."):
             response = ask_gemini(prompt)
-            
-            typing_placeholder.empty()
-            st.markdown(response)
             st.session_state.messages.append({"role": "assistant", "content": response})
+        
+        st.rerun()
     
     st.markdown("""
     <div class="chat-warning">
