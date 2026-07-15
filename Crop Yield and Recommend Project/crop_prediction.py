@@ -9,7 +9,6 @@ print("="*50)
 print("CROP YIELD PREDICTION SYSTEM")
 print("="*50)
 
-# Load the CSV file
 try:
     df = pd.read_csv('Bangladesh Agroclimatic Crop Yield (2000-2024).csv')
     print("\n✅ Dataset loaded successfully!")
@@ -17,10 +16,8 @@ try:
     print(f"\n📋 Column names:\n{df.columns.tolist()}")
     print(f"\n👀 First 3 rows:\n{df.head(3)}")
     
-    # Check for missing values
     print(f"\n🔍 Missing values:\n{df.isnull().sum()}")
     
-    # Basic stats - FIXED column name
     print(f"\n📈 Crop Yield Statistics:")
     print(df['Crop yield'].describe())
     
@@ -28,32 +25,27 @@ try:
     print("MACHINE LEARNING MODEL")
     print("="*50)
     
-    # Select features for prediction
     feature_columns = ['Max temp', 'Min temp', 'Humidity', 'Precipitation Corrected Sum', 
                        'Root Zone Soil Wetness', 'Surface Soil Wetness', 'Earth Skin Temp',
                        'Max Wind Speed', 'Min wind speed', 'All Sky Surface Total PAR']
     
-    X = df[feature_columns]  # Features
-    y = df['Crop yield']  # Target (what we want to predict)
+    X = df[feature_columns]
+    y = df['Crop yield']
     
     print(f"\n🔧 Features used: {len(feature_columns)} climate factors")
     print(f"🎯 Target: Crop yield (M.ton/hectares)")
     
-    # Split data for training and testing
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     print(f"\n📚 Training data: {len(X_train)} rows")
     print(f"🧪 Testing data: {len(X_test)} rows")
     
-    # Train Random Forest Model
     print("\n🔄 Training Random Forest Model...")
     model = RandomForestRegressor(n_estimators=100, random_state=42)
     model.fit(X_train, y_train)
     print("✅ Model training complete!")
     
-    # Make predictions
     y_pred = model.predict(X_test)
     
-    # Evaluate model
     print("\n" + "="*50)
     print("MODEL PERFORMANCE")
     print("="*50)
@@ -62,7 +54,6 @@ try:
     print(f"\n📊 MAE (Mean Absolute Error): {mean_absolute_error(y_test, y_pred):.3f}")
     print(f"   (Average prediction error in M.ton/hectares)")
     
-    # Feature importance
     importance = pd.DataFrame({
         'Feature': feature_columns,
         'Importance': model.feature_importances_
@@ -72,12 +63,10 @@ try:
     for i, row in importance.head(5).iterrows():
         print(f"   {row['Feature']}: {row['Importance']:.3f}")
     
-    # Visualization
     print("\n" + "="*50)
     print("VISUALIZATIONS")
     print("="*50)
     
-    # Plot 1: Actual vs Predicted
     plt.figure(figsize=(10, 5))
     plt.scatter(y_test, y_pred, alpha=0.6, color='green')
     plt.plot([y.min(), y.max()], [y.min(), y.max()], 'r--', lw=2)
@@ -87,7 +76,6 @@ try:
     plt.grid(True, alpha=0.3)
     plt.show()
     
-    # Plot 2: Feature Importance
     plt.figure(figsize=(10, 5))
     plt.barh(importance['Feature'][:5], importance['Importance'][:5], color='skyblue')
     plt.xlabel('Importance')
@@ -96,7 +84,6 @@ try:
     plt.grid(True, alpha=0.3)
     plt.show()
     
-    # Sample prediction example
     print("\n" + "="*50)
     print("SAMPLE PREDICTION")
     print("="*50)
@@ -108,24 +95,20 @@ try:
     print(f"   Predicted Yield: {predicted:.2f} M.ton/hectares")
     print(f"   Prediction Error: {abs(actual - predicted):.2f} M.ton/hectares")
     
-    # Recommendation system
     print("\n" + "="*50)
     print("CROP RECOMMENDATION SYSTEM")
     print("="*50)
     
-    # Find best division for high yield
     division_yield = df.groupby('Division')['Crop yield'].mean().sort_values(ascending=False)
     print(f"\n🌟 Best Division for Boro Rice (Average Yield):")
     for i, (div, yield_val) in enumerate(division_yield.head(3).items(), 1):
         print(f"   {i}. {div}: {yield_val:.2f} M.ton/hectares")
     
-    # Find best year
     year_yield = df.groupby('year')['Crop yield'].mean().sort_values(ascending=False)
     print(f"\n🌟 Best Years for Boro Rice (Average Yield):")
     for i, (year, yield_val) in enumerate(year_yield.head(3).items(), 1):
         print(f"   {i}. {year}: {yield_val:.2f} M.ton/hectares")
     
-    # Simple recommendation based on current conditions
     print(f"\n💡 Quick Recommendation:")
     recent_year = df['year'].max()
     recent_data = df[df['year'] == recent_year]

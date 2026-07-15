@@ -12,10 +12,10 @@ import pickle
 import os
 from datetime import datetime
 import random
+from dotenv import load_dotenv
 
-# ============================================
-# PAGE CONFIGURATION
-# ============================================
+load_dotenv(encoding='utf-8-sig')
+
 st.set_page_config(
     page_title="Bangladesh Smart Farming System",
     page_icon="🌾",
@@ -23,9 +23,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ============================================
-# CUSTOM CSS
-# ============================================
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -257,89 +254,78 @@ st.markdown("""
         box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3) !important;
     }
     
-    /* ===== CUSTOM CHAT STYLES ===== */
-    .chat-container {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 10px 0;
+    .stChatMessage [data-testid="stChatMessageAvatar"],
+    .stChatMessage .st-emotion-cache-1avcm0n,
+    .stChatMessage .st-emotion-cache-1o51dqz,
+    .stChatMessage .st-emotion-cache-1g3s8nt {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        flex: 0 !important;
+        flex-shrink: 0 !important;
     }
     
-    .chat-header {
-        text-align: center;
-        padding: 10px 0 15px 0;
-        border-bottom: 1px solid rgba(0,0,0,0.06);
-        margin-bottom: 20px;
+    .stChatMessage {
+        border-radius: 18px !important;
+        padding: 12px 18px !important;
+        margin-bottom: 10px !important;
+        border: 1px solid rgba(0,0,0,0.06) !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+        max-width: 70% !important;
+        display: flex !important;
+        align-items: center !important;
     }
     
-    .chat-header .title {
-        font-size: 24px;
-        font-weight: 700;
-        color: #1a5c32;
-        margin: 0;
-        letter-spacing: -0.5px;
+    .stChatMessage p {
+        margin: 0 !important;
+        font-size: 15px !important;
+        line-height: 1.5 !important;
     }
     
-    .chat-header .sub {
-        font-size: 14px;
-        color: #999;
-        font-weight: 400;
-        margin-top: 2px;
+    .stChatMessage[data-testid="user"] {
+        background: #dcf8c6 !important;
+        border: 1px solid #b7e1a0 !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        border-bottom-right-radius: 4px !important;
+        justify-content: flex-end !important;
+        float: right !important;
+        clear: both !important;
     }
     
-    .chat-header .sub span {
-        color: #2E7D32;
-        font-weight: 500;
+    .stChatMessage[data-testid="user"] p {
+        color: #1a5c32 !important;
+        text-align: right !important;
     }
     
-    /* Custom message bubbles */
-    .custom-chat {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin-bottom: 10px;
+    .stChatMessage[data-testid="assistant"] {
+        background: #ffffff !important;
+        border: 1px solid #e0e0e0 !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        border-bottom-left-radius: 4px !important;
+        justify-content: flex-start !important;
+        float: left !important;
+        clear: both !important;
     }
     
-    .message-user {
-        background: #dcf8c6;
-        border: 1px solid #b7e1a0;
-        border-radius: 18px 18px 4px 18px;
-        padding: 10px 16px;
-        max-width: 70%;
-        align-self: flex-end;
-        color: #1a5c32;
-        font-size: 15px;
-        line-height: 1.5;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-        animation: slideRight 0.3s ease-out;
-        text-align: right;
+    .stChatMessage[data-testid="assistant"] p {
+        color: #333333 !important;
+        text-align: left !important;
     }
     
-    .message-assistant {
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 18px 18px 18px 4px;
-        padding: 10px 16px;
-        max-width: 70%;
-        align-self: flex-start;
-        color: #333333;
-        font-size: 15px;
-        line-height: 1.5;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-        animation: slideLeft 0.3s ease-out;
-        text-align: left;
+    .stChatMessage[data-testid="assistant"]:hover {
+        border-color: #bbdefb !important;
     }
     
-    @keyframes slideRight {
-        0% { opacity: 0; transform: translateX(20px); }
-        100% { opacity: 1; transform: translateX(0); }
+    .stChatMessageContainer {
+        overflow: auto !important;
     }
     
-    @keyframes slideLeft {
-        0% { opacity: 0; transform: translateX(-20px); }
-        100% { opacity: 1; transform: translateX(0); }
-    }
-    
-    /* Typing indicator */
     .typing-indicator {
         display: flex !important;
         align-items: center !important;
@@ -348,7 +334,8 @@ st.markdown("""
         background: transparent !important;
         border: none !important;
         box-shadow: none !important;
-        align-self: flex-start !important;
+        float: left !important;
+        clear: both !important;
     }
     
     .typing-dot {
@@ -376,7 +363,6 @@ st.markdown("""
         margin-left: 6px;
     }
     
-    /* Chat input */
     .stChatInput > div {
         background: #ffffff !important;
         border-radius: 14px !important;
@@ -403,6 +389,33 @@ st.markdown("""
     .stChatInput input::placeholder {
         color: #aaa !important;
         font-weight: 400 !important;
+    }
+    
+    .chat-header {
+        text-align: center;
+        padding: 10px 0 15px 0;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+    }
+    
+    .chat-header .title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1a5c32;
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+    
+    .chat-header .sub {
+        font-size: 14px;
+        color: #999;
+        font-weight: 400;
+        margin-top: 2px;
+    }
+    
+    .chat-header .sub span {
+        color: #2E7D32;
+        font-weight: 500;
     }
     
     .sidebar-logo {
@@ -465,10 +478,11 @@ st.markdown("""
         font-size: 11px;
         border-top: 1px solid rgba(0,0,0,0.04);
         margin-top: 10px;
+        clear: both;
     }
     
     @media (max-width: 768px) {
-        .message-user, .message-assistant {
+        .stChatMessage {
             max-width: 85% !important;
         }
         .main-title {
@@ -481,9 +495,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ============================================
-# SIDEBAR 
-# ============================================
 with st.sidebar:
     st.markdown("""
     <div class="sidebar-logo">
@@ -511,12 +522,12 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-# ============================================
-# GEMINI API SETUP
-# ============================================
-GEMINI_API_KEY = "AIzaSyCD2Xg36VJI58IIETENfo14FMHgngdWejI"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 def ask_gemini(question, retry_count=2):
+    if not GEMINI_API_KEY:
+        return "⚠️ API Key not configured. Please add GEMINI_API_KEY to .env file."
+    
     if "gemini_cache" not in st.session_state:
         st.session_state.gemini_cache = {}
     
@@ -604,21 +615,25 @@ def get_fallback_answer(question):
     
     return "I'd be happy to help with that! Could you please provide more specific details about what you'd like to know? I can assist with Boro rice cultivation, fertilizer application, pest management, irrigation methods, soil health, or any other agricultural topic for Bangladesh."
 
-# ============================================
-# LOAD MODELS & DATA
-# ============================================
 @st.cache_resource
 def load_data_and_models():
     try:
         df_yield = pd.read_csv('Bangladesh Agroclimatic Crop Yield (2000-2024).csv')
     except FileNotFoundError:
-        st.error("Dataset file not found. Please check 'Bangladesh Agroclimatic Crop Yield (2000-2024).csv'")
-        st.stop()
+        try:
+            df_yield = pd.read_csv('Crop Yield and Recommend Project/Bangladesh Agroclimatic Crop Yield (2000-2024).csv')
+        except FileNotFoundError:
+            st.error("❌ 'Bangladesh Agroclimatic Crop Yield (2000-2024).csv' not found!")
+            st.stop()
     
     try:
         df_rec = pd.read_csv('SPAS-Dataset-BD.csv')
     except FileNotFoundError:
-        df_rec = None
+        try:
+            df_rec = pd.read_csv('Crop Yield and Recommend Project/SPAS-Dataset-BD.csv')
+        except FileNotFoundError:
+            st.warning("⚠️ 'SPAS-Dataset-BD.csv' not found. Using fallback recommendation logic.")
+            df_rec = None
     
     features = [
         'Max temp', 'Precipitation Corrected Sum', 'Humidity',
@@ -627,7 +642,7 @@ def load_data_and_models():
     
     missing_features = [f for f in features if f not in df_yield.columns]
     if missing_features:
-        st.error(f"Missing columns: {missing_features}")
+        st.error(f"❌ Missing columns: {missing_features}")
         st.stop()
     
     X = df_yield[features]
@@ -685,9 +700,6 @@ def load_data_and_models():
 
 yield_model, rec_model, le, df_yield, df_rec, X_train, X_test, y_train, y_test, yield_r2, yield_mae, rec_accuracy, features = load_data_and_models()
 
-# ============================================
-# FEATURE 1: PREDICT YIELD
-# ============================================
 if option == "Predict Yield":
     st.markdown('<div class="main-container">', unsafe_allow_html=True)
     
@@ -820,9 +832,6 @@ if option == "Predict Yield":
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-# ============================================
-# FEATURE 2: MODEL PERFORMANCE
-# ============================================
 elif option == "Model Performance":
     st.markdown('<div class="main-container">', unsafe_allow_html=True)
     
@@ -951,13 +960,9 @@ elif option == "Model Performance":
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-# ============================================
-# FEATURE 3: AI ASSISTANT 
-# ============================================
 elif option == "AI Assistant":
     st.markdown('<div class="main-container">', unsafe_allow_html=True)
     
-    # Chat Header
     st.markdown("""
     <div class="chat-header">
         <div class="title">AI Farming Assistant</div>
@@ -965,68 +970,40 @@ elif option == "AI Assistant":
     </div>
     """, unsafe_allow_html=True)
     
-    # Initialize chat messages
     if "messages" not in st.session_state:
         st.session_state.messages = [
             {"role": "assistant", "content": "Hey! 😊 How can I help you today?"}
         ]
     
-    # Display chat messages 
     chat_container = st.container()
     with chat_container:
         for message in st.session_state.messages:
-            if message["role"] == "user":
-                st.markdown(f"""
-                <div class="custom-chat">
-                    <div class="message-user">{message["content"]}</div>
-                </div>
-                """, unsafe_allow_html=True)
-            else:
-                st.markdown(f"""
-                <div class="custom-chat">
-                    <div class="message-assistant">{message["content"]}</div>
-                </div>
-                """, unsafe_allow_html=True)
+            with st.chat_message(message["role"], avatar=None):
+                st.markdown(message["content"])
     
-    # Chat input - using Streamlit's built-in chat input
     if prompt := st.chat_input("Ask your farming question..."):
         st.session_state.messages.append({"role": "user", "content": prompt})
+        with st.chat_message("user", avatar=None):
+            st.markdown(prompt)
         
-        # Show user message immediately
-        with st.container():
-            st.markdown(f"""
-            <div class="custom-chat">
-                <div class="message-user">{prompt}</div>
-            </div>
-            """, unsafe_allow_html=True)
-        
-        # Show typing indicator
-        typing_placeholder = st.empty()
-        with typing_placeholder:
-            st.markdown("""
-            <div class="typing-indicator">
-                <span class="typing-dot"></span>
-                <span class="typing-dot"></span>
-                <span class="typing-dot"></span>
-                <span class="typing-text">Thinking...</span>
-            </div>
-            """, unsafe_allow_html=True)
-        
-        # Get response
-        response = ask_gemini(prompt)
-        st.session_state.messages.append({"role": "assistant", "content": response})
-        
-        # Clear typing indicator and show response
-        typing_placeholder.empty()
-        st.markdown(f"""
-        <div class="custom-chat">
-            <div class="message-assistant">{response}</div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        st.rerun()
+        with st.chat_message("assistant", avatar=None):
+            typing_placeholder = st.empty()
+            with typing_placeholder:
+                st.markdown("""
+                <div class="typing-indicator">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-text">Thinking...</span>
+                </div>
+                """, unsafe_allow_html=True)
+            
+            response = ask_gemini(prompt)
+            
+            typing_placeholder.empty()
+            st.markdown(response)
+            st.session_state.messages.append({"role": "assistant", "content": response})
     
-    # AI warning
     st.markdown("""
     <div class="chat-warning">
         AI can make mistakes. Verify important information.
@@ -1035,9 +1012,6 @@ elif option == "AI Assistant":
     
     st.markdown('</div>', unsafe_allow_html=True)
 
-# ============================================
-# APP FOOTER - ONLY FOR OTHER PAGES
-# ============================================
 if option != "AI Assistant":
     st.markdown("""
     <div class="app-footer">
