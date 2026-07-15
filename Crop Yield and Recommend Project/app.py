@@ -507,10 +507,11 @@ with st.sidebar:
     st.markdown('<hr style="border-color: rgba(255,255,255,0.08); margin: 10px 0;">', unsafe_allow_html=True)
     
     option = st.radio(
-        "",
+        "Navigation",
         ["Predict Yield", "Model Performance", "AI Assistant"],
         index=0,
-        key="nav_radio"
+        key="nav_radio",
+        label_visibility="collapsed"
     )
     
     st.markdown('<hr style="border-color: rgba(255,255,255,0.08); margin: 10px 0;">', unsafe_allow_html=True)
